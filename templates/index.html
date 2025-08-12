@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Accident Severity Prediction</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#e9ecef;">
+  <div style="background:#7fb3f0; padding:20px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); width:420px;">
+
+    <h2 style="text-align:center; margin-bottom:20px;">Accident Severity Prediction</h2>
+
+    <form method="post" action="/" style="margin-bottom:15px;">
+      <table style="width:100%; border-collapse:collapse;">
+        <tr>
+          <td style="padding:8px;">Day of Week:</td>
+          <td style="padding:8px;">
+            <select name="day" style="width:100%;" required>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Weather Conditions:</td>
+          <td style="padding:8px;">
+            <select name="weather" style="width:100%;" required>
+              <option>Clear</option>
+              <option>Rainy</option>
+              <option>Foggy</option>
+              <option>Snowy</option>
+              <option>Windy</option>
+              <option>Cloudy</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Road Condition:</td>
+          <td style="padding:8px;">
+            <select name="road" style="width:100%;" required>
+              <option>Dry</option>
+              <option>Wet</option>
+              <option>Snow/Ice</option>
+              <option>Muddy</option>
+              <option>Oily</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px;">Lighting Conditions:</td>
+          <td style="padding:8px;">
+            <select name="light" style="width:100%;" required>
+              <option>Daylight</option>
+              <option>Dark - street lights on</option>
+              <option>Dark - street lights off</option>
+              <option>Dawn</option>
+              <option>Dusk</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align:center; padding-top:12px;">
+            <button type="submit" style="padding:8px 20px; border-radius:6px;">Transform</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <div style="text-align:center;">
+      {% if pca_result %}
+        <div style="display:inline-block; padding:10px 15px; border-radius:6px; background:hsl(209, 41%, 55%); box-shadow:0 0 6px rgba(0,0,0,0.08);">
+          <strong>{{ pca_result }}</strong>
+        </div>
+      {% else %}
+        <div style="color:#666; font-size:14px;">Select values and click Transform</div>
+      {% endif %}
+    </div>
+
+  </div>
+</body>
+</html>
